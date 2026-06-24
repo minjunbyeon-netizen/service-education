@@ -22,8 +22,9 @@
       -webkit-font-smoothing: antialiased;
     }
     .sheet {
-      width: 210mm; margin: 0 auto; background: #fff;
-      padding: 24mm 22mm; box-shadow: 0 2px 16px rgba(0,0,0,0.12);
+      width: min(210mm, 100%); margin: 0 auto; background: #fff;
+      padding: clamp(28px, 5vw, 24mm) clamp(20px, 4.5vw, 22mm);
+      box-shadow: 0 2px 16px rgba(0,0,0,0.12);
     }
 
     /* 머리말 */
