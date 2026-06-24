@@ -1,0 +1,6 @@
+# 임시·캐시
+__pycache__/
+*.pyc
+.DS_Store
+.playwright-mcp/
+*.tmp

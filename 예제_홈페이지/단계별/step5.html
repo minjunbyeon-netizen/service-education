@@ -1,0 +1,162 @@
+<!-- ===================================================================
+     [5단계] 꾸미기 — CSS 입히기 (완성!)
+
+     ★ 이번 단계에 새로 추가된 것
+       - <head> 안의 <style> 블록 한 덩어리 (색·여백·글꼴·배치)
+       - 각 칸에 class="..." 이름표 (어디를 꾸밀지 가리키는 이름)
+       - Pretendard 글꼴 불러오는 한 줄
+
+     ★ 중요 — 내용(<body>의 글자)은 4단계와 똑같습니다!
+       글은 하나도 안 바꾸고 "디자인 설명서(CSS)" 만 더했는데
+       이렇게 달라집니다. 이게 HTML(내용) 과 CSS(꾸미기)의 역할 분담입니다.
+
+       색·여백을 바꾸고 싶으면 맨 위 :root 의 숫자/색만 고치면
+       사이트 전체가 한 번에 바뀝니다.
+==================================================================== -->
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>맑은 커피 — 동네 작은 카페</title>
+
+  <!-- 글꼴: Pretendard (한글이 깔끔한 무료 글꼴) -->
+  <link rel="stylesheet" as="style" crossorigin
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+  <!-- ===== 디자인 설명서 (CSS) — 이게 5단계에서 새로 추가된 전부 ===== -->
+  <style>
+    :root {
+      --bg: #ffffff; --ink: #1a1a1a; --ink-soft: #6b6b6b;
+      --line: #e8e8e8; --point: #2f5d50; --point-ink: #ffffff;
+      --soft-bg: #f6f5f2; --gap: 24px; --radius: 14px; --maxw: 960px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Pretendard", sans-serif; color: var(--ink); background: var(--bg);
+      line-height: 1.7; letter-spacing: -0.02em; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+    img { max-width: 100%; display: block; }
+    a   { color: inherit; text-decoration: none; }
+
+    header { position: sticky; top: 0; background: rgba(255,255,255,0.9);
+             backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); z-index: 10; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-size: 20px; font-weight: 800; letter-spacing: -0.03em; }
+    .menu { display: flex; gap: 28px; }
+    .menu a { color: var(--ink-soft); font-size: 15px; font-weight: 600; }
+    .menu a:hover { color: var(--ink); }
+
+    .hero { padding: 100px 0 88px; text-align: center; }
+    .hero .eyebrow { color: var(--point); font-size: 14px; font-weight: 700; margin-bottom: 16px; }
+    .hero h1 { font-size: 48px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.25; margin-bottom: 20px; }
+    .hero p { color: var(--ink-soft); font-size: 18px; max-width: 540px; margin: 0 auto 32px; }
+
+    .btn { display: inline-block; padding: 13px 26px; border-radius: var(--radius);
+           font-size: 15px; font-weight: 700; letter-spacing: -0.01em;
+           border: 1px solid transparent; transition: opacity .15s ease; }
+    .btn:hover { opacity: 0.88; }
+    .btn-primary { background: var(--point); color: var(--point-ink); }
+    .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line); margin-left: 10px; }
+
+    section.block { padding: 72px 0; border-top: 1px solid var(--line); }
+    .block h2 { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin-bottom: 12px; }
+    .block .lead { color: var(--ink-soft); font-size: 17px; margin-bottom: 40px; }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--gap); }
+    .card { background: var(--soft-bg); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+    .card h3 { font-size: 19px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .card p { color: var(--ink-soft); font-size: 15px; }
+    .card .price { margin-top: 14px; font-weight: 800; color: var(--point); letter-spacing: -0.02em; }
+
+    .contact { background: var(--soft-bg); }
+    .contact .rows { display: grid; gap: 14px; max-width: 480px; }
+    .contact .row { display: flex; gap: 14px; font-size: 16px; }
+    .contact .row b { width: 80px; color: var(--ink-soft); font-weight: 600; flex: none; }
+
+    footer { border-top: 1px solid var(--line); padding: 40px 0; color: var(--ink-soft); font-size: 14px; text-align: center; }
+
+    @media (max-width: 640px) {
+      .menu { display: none; }
+      .hero { padding: 64px 0 56px; }
+      .hero h1 { font-size: 34px; }
+      .hero p { font-size: 16px; }
+      .block { padding: 52px 0; }
+      .block h2 { font-size: 25px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- 맨 위 메뉴 (class 이름표만 붙였을 뿐, 내용은 4단계와 동일) -->
+  <header>
+    <div class="wrap nav">
+      <div class="logo">맑은 커피</div>
+      <nav class="menu">
+        <a href="#about">소개</a>
+        <a href="#menu">메뉴</a>
+        <a href="#contact">오시는 길</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 첫 화면 -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="eyebrow">since 2024 · 동네 작은 카페</div>
+      <h1>천천히 내린 커피와<br />조용한 오후를 팝니다</h1>
+      <p>매일 아침 직접 볶은 원두로 내립니다. 창가 자리에 앉아 가장 좋아하는 책 한 권 가져오세요.</p>
+      <a class="btn btn-primary" href="#menu">메뉴 보기</a>
+      <a class="btn btn-ghost" href="#contact">오시는 길</a>
+    </div>
+  </section>
+
+  <!-- 소개 -->
+  <section class="block" id="about">
+    <div class="wrap">
+      <h2>소개</h2>
+      <p class="lead">작지만 정성 들인 것들로 채웠습니다.</p>
+      <div class="cards">
+        <div class="card"><h3>직접 볶은 원두</h3><p>매주 소량으로 볶아 가장 신선한 상태로 내립니다.</p></div>
+        <div class="card"><h3>조용한 공간</h3><p>음악은 작게, 대화는 편하게. 혼자 와도 어색하지 않습니다.</p></div>
+        <div class="card"><h3>창가 자리</h3><p>햇볕이 가장 잘 드는 오후 2시, 가장 인기 있는 자리입니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 메뉴 -->
+  <section class="block" id="menu">
+    <div class="wrap">
+      <h2>메뉴</h2>
+      <p class="lead">계절마다 조금씩 바뀝니다.</p>
+      <div class="cards">
+        <div class="card"><h3>핸드드립 커피</h3><p>그날의 원두로 한 잔씩 내려 드립니다.</p><div class="price">5,500원</div></div>
+        <div class="card"><h3>카페 라떼</h3><p>고소한 우유와 진한 에스프레소.</p><div class="price">5,000원</div></div>
+        <div class="card"><h3>오늘의 디저트</h3><p>매일 아침 구운 작은 케이크 한 조각.</p><div class="price">6,000원</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 오시는 길 -->
+  <section class="block contact" id="contact">
+    <div class="wrap">
+      <h2>오시는 길</h2>
+      <p class="lead">언제든 편하게 들러 주세요.</p>
+      <div class="rows">
+        <div class="row"><b>주소</b><span>서울시 어딘가구 조용한길 12, 1층</span></div>
+        <div class="row"><b>전화</b><span>0507-000-0000</span></div>
+        <div class="row"><b>영업시간</b><span>매일 10:00 – 21:00 (월요일 휴무)</span></div>
+        <div class="row"><b>인스타</b><span>@malgun.coffee</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 맨 아래 -->
+  <footer>
+    <div class="wrap">© 2024 맑은 커피. 이 페이지는 HTML 연습용으로 만들었습니다.</div>
+  </footer>
+
+</body>
+</html>
